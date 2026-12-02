@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Backend.Data;
+using Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

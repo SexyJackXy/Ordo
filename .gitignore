@@ -10,6 +10,8 @@ x86/
 *.suo
 *.userosscache
 *.sln.docstates
+*.dll
+*.pdb
 
 # Visual Studio / Rider / VS Code
 .vs/
@@ -54,3 +56,7 @@ Desktop.ini
 *.swo
 *~
 ~
+
+# Debug Dateien
+bin/Debug/net10.0
+obj/Debug/net10.0

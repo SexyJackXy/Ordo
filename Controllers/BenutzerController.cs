@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Backend.Data;
+using Models;
+using Data;
 
 namespace Backend.Controllers;
 
@@ -20,5 +21,19 @@ public class BenutzerController : ControllerBase
         var benutzer = await _context.Benutzer.ToListAsync();
 
         return Ok(benutzer);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromForm] Benutzer benutzer)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        _context.Benutzer.Add(benutzer);
+        await _context.SaveChangesAsync();
+
+        return Redirect("/");
     }
 }
