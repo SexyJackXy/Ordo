@@ -3,3 +3,7 @@
     width: 100px;
     padding: 0.6rem;
 }
+
+.addButton{
+    background-color: transparent;
+}
