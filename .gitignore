@@ -57,6 +57,29 @@ Desktop.ini
 *~
 ~
 
-# Debug Dateien
-bin/Debug/net10.0
-obj/Debug/net10.0
+# Build-Dateien
+bin/
+obj/
+[Bb]uild/
+
+# Debug / Release
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+# Temporäre Dateien
+*.pdb
+*.cache
+*.tmp
+*.log
+
+# ASP.NET Core
+artifacts/
+TestResults/
