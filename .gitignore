@@ -1,0 +1,56 @@
+# .NET / C#
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# ASP.NET Core
+wwwroot/lib/
+appsettings.Development.json
+
+# Secrets / Zugangsdaten
+secrets.json
+.env
+.env.*
+!.env.example
+
+# Datenbanken / Backups
+*.mdf
+*.ldf
+*.bak
+*.sqlbak
+
+# Logs
+*.log
+logs/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporäre Dateien
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~

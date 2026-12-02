@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/tim/Dokumente/Github/Ordo/Backend/Backend.csproj": {}
+    "/home/tim/Dokumente/Github/Ordo/Backend.csproj": {}
   },
   "projects": {
-    "/home/tim/Dokumente/Github/Ordo/Backend/Backend.csproj": {
+    "/home/tim/Dokumente/Github/Ordo/Backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/tim/Dokumente/Github/Ordo/Backend/Backend.csproj",
+        "projectUniqueName": "/home/tim/Dokumente/Github/Ordo/Backend.csproj",
         "projectName": "Backend",
-        "projectPath": "/home/tim/Dokumente/Github/Ordo/Backend/Backend.csproj",
+        "projectPath": "/home/tim/Dokumente/Github/Ordo/Backend.csproj",
         "packagesPath": "/home/tim/.nuget/packages/",
-        "outputPath": "/home/tim/Dokumente/Github/Ordo/Backend/obj/",
+        "outputPath": "/home/tim/Dokumente/Github/Ordo/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/tim/.nuget/NuGet/NuGet.Config"
@@ -49,6 +49,16 @@
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[10.0.15, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.0, )"
             }
           },
           "imports": [

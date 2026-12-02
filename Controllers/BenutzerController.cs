@@ -1,14 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Backend.Data;
 
 namespace Backend.Controllers;
 
-[ApiController]
 [Route("api/[controller]")]
 public class BenutzerController : ControllerBase
 {
-    [HttpGet]
-    public IActionResult Get()
+    private readonly AppDbContext _context;
+
+    public BenutzerController(AppDbContext context)
     {
-        return Ok("Benutzer-API funktioniert!");
+        _context = context;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Get()
+    {
+        var benutzer = await _context.Benutzer.ToListAsync();
+
+        return Ok(benutzer);
     }
 }
