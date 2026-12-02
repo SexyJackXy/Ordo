@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Models;
 using Data;
 
-namespace Backend.Controllers;
+namespace Controllers;
 
 [Route("api/[controller]")]
 public class BenutzerController : ControllerBase
