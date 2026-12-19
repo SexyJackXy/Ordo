@@ -7,7 +7,7 @@
 
 ---
 AETRA ist eine ASP.NET-Core-Web-App (C#) mit SQL Server und Entity Framework Core.
-Das Backend liefert gleichzeitig die statischen HTML-Seiten aus (`wwwroot`). Ein separates Frontend-Projekt gibt es nicht.
+Das Backend liefert gleichzeitig die statischen HTML-Seiten aus (`web`). Ein separates Frontend-Projekt gibt es nicht.
 
 ---
 ### Projektstruktur
@@ -38,7 +38,7 @@ AETRA/
 ├── Properties/
 │   └── launchSettings.json    Ports/Startprofile fürs lokale Debuggen
 │
-└── wwwroot/                   Frontend (wird 1:1 ausgeliefert)
+└── web/                   Frontend (wird 1:1 ausgeliefert)
     ├── index.html             Startseite mit Button "Starte Einrichtung"
     ├── register.html          Benutzer registrieren
     ├── creatVehicle.html      Fahrzeug anlegen
