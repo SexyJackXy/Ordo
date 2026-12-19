@@ -1,10 +1,12 @@
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Controller aktivieren
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 // Datenbankverbindung registrieren
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -12,6 +14,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
+
+builder.Services.AddScoped<Services.SeatValidation>();
 
 var app = builder.Build();
 
@@ -23,7 +27,7 @@ app.UseStaticFiles();
 app.MapControllers();
 
 // Test-Endpunkt
-app.MapGet("/test", () => "Ordo Backend funktioniert!");
+app.MapGet("/test", () => "AETRA Backend funktioniert!");
 
 // Anwendung starten
 app.Run();

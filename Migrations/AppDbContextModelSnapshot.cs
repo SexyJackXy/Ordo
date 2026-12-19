@@ -47,6 +47,129 @@ namespace Migrations
 
                     b.ToTable("Benutzer");
                 });
+
+            modelBuilder.Entity("Models.Requirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Requirements");
+                });
+
+            modelBuilder.Entity("Models.Seat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Seatnumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleId");
+
+                    b.ToTable("Seats");
+                });
+
+            modelBuilder.Entity("Models.SeatingRequirement", b =>
+                {
+                    b.Property<int>("SeatId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequirementId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SeatId", "RequirementId");
+
+                    b.HasIndex("RequirementId");
+
+                    b.ToTable("SeatingRequirement");
+                });
+
+            modelBuilder.Entity("Models.Vehicle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("NumberOfSeats")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Typ")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Vehicles");
+                });
+
+            modelBuilder.Entity("Models.Seat", b =>
+                {
+                    b.HasOne("Models.Vehicle", "Vehicle")
+                        .WithMany("Seats")
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Vehicle");
+                });
+
+            modelBuilder.Entity("Models.SeatingRequirement", b =>
+                {
+                    b.HasOne("Models.Requirement", "Requirement")
+                        .WithMany("Seat")
+                        .HasForeignKey("RequirementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Models.Seat", "Seat")
+                        .WithMany("Requirement")
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Requirement");
+
+                    b.Navigation("Seat");
+                });
+
+            modelBuilder.Entity("Models.Requirement", b =>
+                {
+                    b.Navigation("Seat");
+                });
+
+            modelBuilder.Entity("Models.Seat", b =>
+                {
+                    b.Navigation("Requirement");
+                });
+
+            modelBuilder.Entity("Models.Vehicle", b =>
+                {
+                    b.Navigation("Seats");
+                });
 #pragma warning restore 612, 618
         }
     }

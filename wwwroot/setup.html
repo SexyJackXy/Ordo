@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETRA</title>
+    <link rel="stylesheet" href="/css/frame.css">
+    <link rel="stylesheet" href="/css/setup.css" </head>
+    <script src="./code/setup.js"></script>
+
+<body>
+    <header>
+        <div class="freeSpace"></div>
+        <div class="logo">
+            <h1>AETRA</h1>
+        </div>
+        <div class="navLine">
+            <a href="overview.html"><img class="headerImg" id="home" src="Img/home.png" alt="Home"></a>
+            <a href="register.html"><img class="headerImg" id="register" src="Img/person.png" alt="Regestrien"></a>
+        </div>
+    </header>
+    <main>
+        <section class="register">
+            <h1>AETRA</h1>
+            <div id="createVehicle">
+                <h2>Lege ein Fahrzeug an</h2>
+
+                <form id="vehicleForm" method="post" action="javascript:void(0)">
+                    <div class="lableLine">
+                        <label for="name">Fahrzeugname:</label>
+                        <input type="text" id="name" name="Name" required maxlength="100">
+                    </div>
+
+                    <div class="lableLine">
+                        <label for="typ">Typ:</label>
+                        <select id="typ" name="Typ" required>
+                            <option value="Engine">Löschfahrzeug</option>
+                            <option value="Ladder">Drehleiter</option>
+                            <option value="Special">Special</option>
+                        </select>
+                    </div>
+
+                    <div class="lableLine">
+                        <label for="seats">Sitzplätze:</label>
+                        <input type="number" id="seats" name="NumberOfSeats" min="1" max="20" required>
+                    </div>
+
+                    <div>
+                        <button type="submit" onclick="submitVehicle()">Anlegen</button>
+                        <button type="button" id="skip">Skip</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="createPostion">
+                <h2>Lege ein Postion an</h2>
+
+                <form id="PostionForm" method="post" action="javascript:void(0)">
+                    <div class="lableLine">
+                        <label for="postion">Postion:</label>
+                        <input type="text" id="postion" name="Postion" required maxlength="100" style="max-width: 135px;">
+                    </div>
+
+                    <div class="lableLine">
+                        <label for="requirement">Anforderung:</label>
+                        <select id="requirement" name="Requirement" required>
+                            <option value="TF">Truppführer</option>
+                            <option value="GF">Gruppenführer</option>
+                            <option value="ZF">Zugführer</option>
+                            <option value="VF">Verbandsführer</option>
+                        </select>
+                    </div>
+
+                    <div class="lableLine">
+                        <label for="career">Laufbahn:</label>
+                        <input type="text" id="career" name="Career" required maxlength="100" style="max-width: 135px;">
+                    </div>
+
+                    <div>
+                        <button type="submit" onclick="submitPostion()">Anlegen</button>
+                        <button type="button" id="skip" onclick="Finish()" >Fertig</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+
+<script>
+</script>
+
+</html>

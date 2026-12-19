@@ -1,9 +1,18 @@
-.addImg{
-    height: 100px;
-    width: 100px;
-    padding: 0.6rem;
+.button {
+    background-color: transparent;
+    border: solid 2px #010101;
+    border-radius: 17px;
 }
 
-.addButton{
-    background-color: transparent;
+.button a {
+    text-decoration: none;
+    color: #010101;
+}
+
+.button:hover {
+    border: solid 2px blue;
+
+    & a {
+        color: blue;
+    }
 }

@@ -11,14 +11,14 @@ public class Vehicle
     public string Name { get; set; } = string.Empty;
 
     [Required]
-    public ElementTyp Typ { get; set; }
+    public VehicleTyp Typ { get; set; }
 
     public int NumberOfSeats { get; set; }
 
-    public List<SeatingRequirement> Seats { get; set; } = new();
+public List<Seat> Seats { get; set; } = new();
 }
 
-public enum ElementTyp
+public enum VehicleTyp
 {
     Engine,
     Ladder,
@@ -27,7 +27,7 @@ public enum ElementTyp
 
 public class SeatingRequirement
 {
-    public int Seatnumber { get; set; }
+    public int SeatId { get; set; }
 
     public Seat Seat { get; set; } = null!;
 
@@ -40,7 +40,7 @@ public class Seat
 {
     public int Id { get; set; }
 
-    public int VehicletId { get; set; }
+public int VehicleId { get; set; }
 
     public Vehicle Vehicle { get; set; } = null!;
 

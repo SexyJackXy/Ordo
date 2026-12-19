@@ -19,18 +19,18 @@ body {
 }
 
 header {
-    flex: 0 1 auto;
-    background-color: lightgray;
-    display: flex;
+    background-color: #ffffff;
+    display: grid;
     align-items: center;
     justify-content: space-between;
     padding: 0.6rem;
+    grid-auto-flow: column;
 }
 
 main {
     flex: 1 1 auto;
     display: flex;
-    background: #f4f4f4;
+    background-color: #e1e1e1;
     padding: 0;
     margin: 0;
     justify-content: center;
@@ -39,7 +39,7 @@ main {
 
 footer {
     flex: 0 1 40px;
-    background-color: #f4f4f4;
+    background-color: #e1e1e1;
 }
 
 input {
@@ -52,7 +52,7 @@ input {
 button {
     width: 100%;
     padding: 12px;
-    margin-top: 20px;
+    margin-top: 0.6rem;
     background: #333;
     color: white;
     border: none;
@@ -63,7 +63,15 @@ header h1 {
     margin: 0;
 }
 
-.navLine a {
-    text-decoration: none;
-    color: inherit
+h1{
+    margin: 0;
+}
+
+.navLine{
+    display: flex;
+    gap: 0.6rem;
+}
+
+.headerImg{
+    height: 2em;
 }
