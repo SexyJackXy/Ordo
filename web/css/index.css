@@ -1,7 +1,7 @@
 .button {
     background-color: transparent;
     border: solid 2px #010101;
-    border-radius: 17px;
+    border-radius: 0.6rem;
 }
 
 .button a {

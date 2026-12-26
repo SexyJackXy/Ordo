@@ -1,0 +1,79 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 80vw;
+}
+
+.staffManagment {}
+
+.controlCenter {}
+
+.vehicles {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: stretch;
+    flex-direction: row;
+    width: 90vw;
+}
+
+.freeTeamSpace {
+    display: flex;
+    width: 80vw;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.vehicle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    width: 10vw;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+    font-size: 1.5ch;
+    height: fit-content;
+    background-color: white;
+}
+
+.vehicle:last-child{
+    padding-bottom:0.4rem !important;
+}
+
+
+.opta {
+    margin: 0 !important;
+    padding: 0.3rem;
+    color: black;
+    padding: 0.3rem 0 0 0.6rem ;
+}
+
+.person {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: black;
+    background-color: #b2bec3;
+    margin: 0.1rem 0.4rem;
+    border-radius: 10px;
+    padding: 0.5rem 0;
+    max-height: 80px;
+    max-height: 2vh;
+}
+
+.team {
+    text-align: center;
+}
+
+#teamFree {}
+
+#teamUsed {}
+
+#innerTeam {
+    max-width: 45vw;
+    min-width: 20vw;
+    border-radius: 0.6rem;
+}

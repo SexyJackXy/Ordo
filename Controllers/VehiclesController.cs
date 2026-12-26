@@ -1,9 +1,10 @@
-using System.ComponentModel.DataAnnotations;
 using Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Models;
 using Services;
+using System.Net;
+using System.Text;
 
 namespace Controllers;
 
@@ -36,6 +37,65 @@ public class VehiclesController : ControllerBase
             .AsNoTracking()
             .Select(v => new outgoingVehicleData(v.Id, v.Name, v.Typ, v.NumberOfSeats))
             .ToListAsync();
+    }
+
+    [HttpGet("html")]
+    public async Task<ContentResult> GetAllAsHtml()
+    {
+        var vehicles = await _context.Vehicles
+            .AsNoTracking()
+            .OrderBy(v => v.Name)
+            .ToListAsync();
+
+        var html = new StringBuilder();
+
+        foreach (var vehicle in vehicles)
+        {
+            var opta = WebUtility.HtmlEncode(vehicle.Name);
+            var type = vehicle.Typ.ToString();
+            var engine = $"""
+                        <div class="vehicle">
+                            <h3 class="opta">{opta}</h3>
+                            <div class="person">{opta} Fü</div>
+                            <div class="person">{opta} Ma</div>
+                            <div class="person">{opta} ATF</div>
+                            <div class="person">{opta} ATM</div>
+                            <div class="person">{opta} WTF</div>
+                            <div class="person" style="margin-bottom:0.4rem;">{opta} WTM</div>
+                        </div>
+                        """;
+            var ladder = $"""
+                        <div class="vehicle">
+                            <h3 class="opta">{opta}</h3>
+                            <div class="person">{opta} Fü</div>
+                            <div class="person">{opta} Ma</div>
+                            <div class="person" style="margin-bottom:0.4rem;">{opta} Me</div>
+                        </div>
+                        """;
+            var special = $"""
+                        <div class="vehicle">
+                            <h3 class="opta">{opta}</h3>
+                            <div class="person">{opta} Fü</div>
+                            <div class="person" style="margin-bottom:0.4rem;">{opta} Ma</div>
+                        </div>
+                        """;
+
+            switch (type)
+            {
+                case "Engine":
+                    html.Append(engine);
+                    break;
+                case "Ladder":
+                    html.Append(ladder);
+                    break;
+                case "Special":
+                    html.Append(special);
+                    break;
+            }
+
+        }
+
+        return Content(html.ToString(), "text/html; charset=utf-8");
     }
 
     [HttpGet("{id:int}")]

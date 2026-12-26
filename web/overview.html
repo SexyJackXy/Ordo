@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AETRA</title>
     <link rel="stylesheet" href="/css/frame.css">
-    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/overview.css">
 </head>
 
 <body>
@@ -21,6 +21,44 @@
         </div>
     </header>
     <main>
+        <main class="container">
+            <h2>Führungsdienste</h2>
+            <section class="staffManagment">
+
+            </section>
+
+            <h2>Leitstelle</h2>
+            <section class="controlCenter">
+
+            </section>
+
+            <h2>Fahrzeuge</h2>
+            <section class="vehicles">
+                <div class="vehicle glass">
+                    <h3 class="opta">HLF </h3>
+                        <div class="person">HLF Fü</div>
+                        <div class="person">HLF Ma</div>
+                        <div class="person">HLF ATF</div>
+                        <div class="person">HLF ATM</div>
+                        <div class="person">HLF WTF</div>
+                        <div class="person">HLF WTM</div>
+                </div>
+            </section>
+
+            <div class="freeTeamSpace">
+                <div class="team" id="teamFree">
+                    <h2>Frei auf Wache</h2>
+                    <section class="glass" id="innerTeam">
+                    </section>
+                </div>
+
+                <div class="team" id="teamUsed">
+                    <h2>außer Haus</h2>
+                    <section class="glass" id="innerTeam">
+                    </section>
+                </div>
+            </div>
+        </main>
     </main>
     <footer>
 
@@ -28,6 +66,17 @@
 </body>
 
 <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        var container = document.querySelector("section.vehicles");
+        var res = await fetch("/api/vehicles/html");
+
+        if (!res.ok) {
+            container.textContent = "Fehler beim Laden (" + res.status + ")";
+            return;
+        }
+
+        container.innerHTML = await res.text();
+    });
 </script>
 
 </html>
